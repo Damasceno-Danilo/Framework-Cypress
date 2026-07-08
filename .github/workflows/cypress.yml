@@ -1,0 +1,51 @@
+name: Cypress Cucumber - Testes e Evidências
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Executar testes Cypress + Cucumber
+        env:
+          CYPRESS_BASE_URL: ${{ secrets.CYPRESS_BASE_URL }}
+          CYPRESS_USER_LOGIN: ${{ secrets.CYPRESS_USER_LOGIN }}
+          CYPRESS_USER_PASSWORD: ${{ secrets.CYPRESS_USER_PASSWORD }}
+        run: npm run test
+
+      - name: Gerar PDF de evidências
+        if: always()
+        run: npm run report:pdf
+
+      - name: Publicar evidências (screenshots, vídeos e PDF)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-execucao-${{ github.run_number }}
+          path: |
+            evidences/pdf/**
+            evidences/screenshots/**
+            evidences/videos/**
+          retention-days: 30

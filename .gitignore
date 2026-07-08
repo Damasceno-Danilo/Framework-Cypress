@@ -1,0 +1,11 @@
+node_modules/
+evidences/
+cypress/downloads/
+cypress/screenshots/
+cypress/videos/
+.env
+.env.*
+cypress.env.json
+npm-debug.log*
+*.log
+.DS_Store

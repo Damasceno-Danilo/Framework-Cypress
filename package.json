@@ -1,0 +1,24 @@
+{
+  "name": "framework-cypress",
+  "version": "1.0.0",
+  "description": "Framework de automação Cypress + Cucumber com Page Objects, ações reutilizáveis e geração de evidências em PDF",
+  "private": true,
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:chrome": "cypress run --browser chrome",
+    "test": "cypress run --browser chrome --headless",
+    "report:pdf": "node scripts/generatePdfReport.js",
+    "test:evidence": "npm run test && npm run report:pdf"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^20.0.3",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "cypress": "^13.13.0",
+    "dotenv": "^16.4.5",
+    "eslint": "^8.57.0"
+  },
+  "dependencies": {
+    "pdfkit": "^0.15.0"
+  }
+}
